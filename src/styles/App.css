@@ -1,0 +1,358 @@
+/* =========================
+   Design tokens & resets
+   ========================= */
+:root {
+  /* Colors (dark theme baseline) */
+  --bg: #0f1320;
+  --text: #e8eaf0;
+  --muted: #aab1c6;
+  --surface-1: #14192a;
+  --surface-2: #171b2b;
+  --surface-3: #121627;
+
+  --border: #263052;
+  --border-2: #2a3050;
+
+  --primary: #61dafb; /* action / highlight */
+  --brand: #7a5cff; /* secondary brand */
+  --success: #14c38e;
+  --warning-bg: #201a12;
+  --warning-border: #3a2e1a;
+  --warning-text: #ffd089;
+
+  --ring: #8fd3ff;
+
+  /* Sizing */
+  --r-sm: 0.5rem;
+  --r-md: 0.75rem;
+  --r-lg: 1rem;
+
+  --space-1: 0.5rem;
+  --space-2: 0.75rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+
+  /* Effects */
+  --shadow-1: 0 4px 12px rgba(0, 0, 0, 0.25);
+  --trans-1: 180ms ease;
+
+  /* Typography */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell,
+    "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+}
+
+/* Optional light mode (if you ever want it) */
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f7f8fc;
+    --text: #0e1320;
+    --muted: #48506a;
+    --surface-1: #ffffff;
+    --surface-2: #f1f3fa;
+    --surface-3: #eef1f8;
+    --border: #dfe4f2;
+    --border-2: #cfd7ec;
+    --ring: #3861d6;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button {
+  font: inherit;
+}
+
+/* Focus ring (accessible, consistent) */
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: var(--r-sm);
+}
+
+/* =========================
+   Layout & typography
+   ========================= */
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 2rem var(--space-3);
+  background: radial-gradient(
+      1200px 800px at 50% -10%,
+      rgba(97, 218, 251, 0.08),
+      transparent 60%
+    ),
+    var(--bg);
+}
+
+/* Subtle helper text */
+.label,
+.user-tag,
+.save-status,
+.upgrade-cost,
+.upgrade-note,
+.hint {
+  opacity: 0.9;
+}
+
+/* Headings you might add later */
+.h1 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+/* =========================
+   Card utility
+   ========================= */
+.card {
+  background: var(--surface-2);
+  border: 1px solid var(--border-2);
+  border-radius: var(--r-md);
+  padding: var(--space-2) var(--space-3);
+  box-shadow: var(--shadow-1);
+  min-width: 280px;
+}
+
+/* If not using CSS Modules, just duplicate the utility: */
+.stats,
+.roll-readout,
+.hint,
+.upgrade-panel {
+  background: var(--surface-2);
+  border: 1px solid var(--border-2);
+  border-radius: var(--r-md);
+  padding: var(--space-2) var(--space-3);
+  box-shadow: var(--shadow-1);
+  min-width: 280px;
+}
+
+/* Specific surfaces */
+.roll-readout {
+  background: var(--surface-1);
+  border-color: var(--border);
+}
+.upgrade-panel {
+  background: var(--surface-3);
+  border-color: var(--border);
+}
+.hint {
+  background: var(--warning-bg);
+  border-color: var(--warning-border);
+  color: var(--warning-text);
+}
+
+/* =========================
+   Grid & rows
+   ========================= */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, auto));
+  gap: var(--space-1) var(--space-4);
+}
+
+.roll-line,
+.earnings-line,
+.upgrade-row,
+.auth-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.upgrade-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.upgrade-title {
+  font-weight: 800;
+  margin-bottom: var(--space-1);
+}
+.upgrade-note {
+  margin-top: var(--space-1);
+  font-size: 0.9rem;
+}
+
+/* =========================
+   Buttons (variants)
+   ========================= */
+.btn {
+  --btn-bg: var(--surface-2);
+  --btn-fg: var(--text);
+  --btn-border: transparent;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+
+  font-weight: 700;
+  font-size: 1.05rem;
+  padding: 0.8rem 1.2rem;
+  border-radius: var(--r-md);
+  border: 1px solid var(--btn-border);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  cursor: pointer;
+  transition: transform var(--trans-1), filter var(--trans-1),
+    box-shadow var(--trans-1);
+}
+
+.btn:hover {
+  filter: brightness(0.98);
+  transform: translateY(-1px);
+}
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn:disabled,
+.btn.is-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Variants */
+.btn--primary {
+  --btn-bg: var(--primary);
+  --btn-fg: #0f1320;
+}
+.btn--brand {
+  --btn-bg: var(--brand);
+  --btn-fg: #ffffff;
+}
+.btn--success {
+  --btn-bg: var(--success);
+  --btn-fg: #072018;
+}
+.btn--ghost {
+  --btn-bg: transparent;
+  --btn-border: var(--border);
+}
+
+/* If not using CSS Modules, apply variants the old-fashioned way: */
+
+.roll-button {
+  background: var(--primary);
+  color: #0f1320;
+  border: none;
+}
+.rebirth-button {
+  background: var(--brand);
+  color: #fff;
+  border: none;
+}
+.upgrade-button {
+  background: var(--success);
+  color: #072018;
+  border: none;
+}
+.auth-button {
+  background: #fff;
+  color: #0f1320;
+  border: none;
+}
+
+/* Enabled/disabled states (preserve your class contract) */
+.rebirth-button.disabled,
+.upgrade-button.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.rebirth-button.enabled:hover,
+.upgrade-button.enabled:hover,
+.roll-button:hover {
+  filter: brightness(0.95);
+}
+
+/* =========================
+   Rolling readout & motion
+   ========================= */
+.roll-value {
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  .roll-readout.rolling .roll-value {
+    animation: none;
+  }
+  .btn {
+    transition: none;
+  }
+}
+
+/* =========================
+   Progress bar
+   ========================= */
+.roll-progress {
+  --progress-height: 6px;
+  --progress-duration: 1000ms;
+
+  margin-top: var(--space-1);
+  height: var(--progress-height);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.roll-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: var(--primary);
+  animation-name: rollprogressfill;
+  animation-duration: var(--progress-duration);
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@keyframes rollprogressfill {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+/* =========================
+   Misc
+   ========================= */
+.label {
+  opacity: 0.85;
+}
+.save-status {
+  font-size: 0.95rem;
+  margin-bottom: 0.25rem;
+}
+
+/* Auth row spacing */
+.auth-row {
+  margin-bottom: 0.25rem;
+}
